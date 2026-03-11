@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clue Access</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:url("background.webp") center/cover no-repeat;
+font-family:Arial, sans-serif;
+color:white;
+text-align:center;
+}
+
+.title{
+font-size:26px;
+margin-bottom:30px;
+text-shadow:0 0 10px black;
+}
+
+input{
+padding:14px;
+font-size:20px;
+border:none;
+border-radius:6px;
+margin-bottom:10px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#00ffaa;
+}
+
+video{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+object-fit:cover;
+display:none;
+pointer-events:none;
+background:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="title">
+It was always right in front of you.<br>
+And you still couldn't see it?
+</div>
+
+<input type="password" id="password" placeholder="Enter the Code">
+
+<br>
+
+<button onclick="unlock()">Unlock</button>
+
+<p id="msg"></p>
+
+<video id="videoPlayer" muted playsinline preload="auto">
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<script>
+
+function unlock(){
+
+let pass=document.getElementById("password").value;
+
+if(pass==="april1026"){
+
+let video=document.getElementById("videoPlayer");
+
+video.style.display="block";
+
+setTimeout(()=>{
+video.play();
+},100);
+
+}else{
+
+document.getElementById("msg").innerHTML="Wrong Code";
+
+}
+
+}
+
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+</script>
+
+</body>
+</html>
